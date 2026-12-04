@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Energy Prediction</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #172554);
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #22c55e;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            max-width: 480px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h3 {
+            color: #22c55e;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            border-radius: 7px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: 2px solid #22c55e;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #15803d;
+        }
+
+        .result {
+            background: #0f172a;
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 10px;
+        }
+
+        .navigation {
+            margin-top: 30px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 13px 20px;
+            margin: 8px;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .dashboard {
+            background: #16a34a;
+        }
+
+        .history {
+            background: #2563eb;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Energy Prediction</h1>
+
+    <p class="subtitle">
+        Smart Electricity Consumption Prediction & Anomaly Detection
+    </p>
+
+    <div class="container">
+
+        <h3>Enter Consumption Details</h3>
+
+        <form method="POST">
+
+            <input type="number" name="hour"
+                placeholder="Hour (0-23)" min="0" max="23" required>
+
+            <input type="number" name="day"
+                placeholder="Day (1-31)" min="1" max="31" required>
+
+            <input type="number" name="month"
+                placeholder="Month (1-12)" min="1" max="12" required>
+
+            <input type="number" name="day_of_week"
+                placeholder="Day of week (0-6)" min="0" max="6" required>
+
+            <input type="number" step="any" name="lag_1"
+                placeholder="Previous hour consumption" required>
+
+            <input type="number" step="any" name="lag_24"
+                placeholder="Previous 24-hour consumption" required>
+
+            <input type="number" step="any" name="rolling_mean_24"
+                placeholder="Previous 24-hour average" required>
+
+            <button type="submit">Predict Consumption</button>
+
+        </form>
+
+        {% if prediction is not none %}
+
+        <div class="result">
+
+            <h2>Predicted Consumption</h2>
+
+            <h1>{{ prediction }} kW</h1>
+
+            <h3>Consumption Status</h3>
+
+            {% if status == "Normal Consumption" %}
+                <h2 style="color: #22c55e;">{{ status }}</h2>
+            {% else %}
+                <h2 style="color: #ef4444;">{{ status }}</h2>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="navigation">
+
+        <a href="/dashboard" class="dashboard">
+            View Dashboard
+        </a>
+
+        <a href="/history" class="history">
+            Prediction History
+        </a>
+
+    </div>
+
+    <footer>
+        Smart Energy Consumption Prediction Project
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #475569;
+        }
+
+        th {
+            background: #16a34a;
+            color: white;
+        }
+
+        tr:hover {
+            background: #334155;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .normal {
+            color: #22c55e;
+        }
+
+        .unusual {
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Prediction History</h1>
+    <p>Previous Electricity Consumption Predictions</p>
+
+    <table>
+        <tr>
+            <th>Date & Time</th>
+            <th>Hour</th>
+            <th>Day</th>
+            <th>Month</th>
+            <th>Predicted Consumption (kW)</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in history %}
+        <tr>
+            <td>{{ record.date_time }}</td>
+            <td>{{ record.hour }}</td>
+            <td>{{ record.day }}</td>
+            <td>{{ record.month }}</td>
+            <td>{{ record.predicted_consumption }}</td>
+
+            <td class="{% if record.status == 'Normal Consumption' %}normal{% else %}unusual{% endif %}">
+                {{ record.status }}
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/">Back to Prediction</a>
+
+</body>
+</html>

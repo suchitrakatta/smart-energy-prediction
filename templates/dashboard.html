@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Energy Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #22c55e;
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            width: 220px;
+            border-radius: 12px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: white;
+            background: #16a34a;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        canvas {
+            max-width: 100%;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Smart Energy Dashboard</h1>
+    <p>Electricity Consumption Analysis</p>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Records</h3>
+            <div class="number">{{ total_records }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Normal Records</h3>
+            <div class="number">{{ normal_records }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Detected Anomalies</h3>
+            <div class="number">{{ anomaly_records }}</div>
+        </div>
+
+    </div>
+
+    <a href="/">Back to Prediction</a>
+
+    <h2>Electricity Consumption Graph</h2>
+
+    <canvas id="consumptionChart"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        const dates = {{ dates | tojson }};
+        const consumption = {{ consumption | tojson }};
+        const anomaly_points = {{ anomaly_points | tojson }};
+
+        new Chart(document.getElementById('consumptionChart'), {
+
+            type: 'line',
+
+            data: {
+                labels: dates,
+
+                datasets: [
+
+                    {
+                        label: 'Electricity Consumption (kW)',
+                        data: consumption,
+                        borderColor: 'blue',
+                        borderWidth: 2,
+                        tension: 0.3
+                    },
+
+                    {
+                        label: 'Detected Anomalies',
+                        data: anomaly_points,
+                        borderColor: 'red',
+                        backgroundColor: 'red',
+                        pointRadius: 5,
+                        showLine: false
+                    }
+
+                ]
+            },
+
+            options: {
+                responsive: true
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
